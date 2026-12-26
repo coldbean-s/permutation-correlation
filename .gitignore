@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+*.aux
+*.out
+*.xdv
+paper/*.log
+.DS_Store

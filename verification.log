@@ -1,0 +1,122 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean -o JLL/Basic.olean JLL/Basic.lean
+lean -o JLL/CountBase.olean JLL/CountBase.lean
+lean -o JLL/CountConvex.olean JLL/CountConvex.lean
+lean -o JLL/Counterexample.olean JLL/Counterexample.lean
+lean -o JLL/Shuffle.olean JLL/Shuffle.lean
+lean -o JLL/Count.olean JLL/Count.lean
+lean -o JLL/WindowBase.olean JLL/WindowBase.lean
+lean -o JLL/Weight.olean JLL/Weight.lean
+lean -o JLL/BlockBase.olean JLL/BlockBase.lean
+lean -o JLL/Mixture.olean JLL/Mixture.lean
+lean -o JLL/WindowLegal.olean JLL/WindowLegal.lean
+lean -o JLL/WindowFiber.olean JLL/WindowFiber.lean
+lean -o JLL/Kernel.olean JLL/Kernel.lean
+lean -o JLL/Block.olean JLL/Block.lean
+lean -o JLL/PrepareBase.olean JLL/PrepareBase.lean
+lean -o JLL/Sorted.olean JLL/Sorted.lean
+lean -o JLL/WindowDebt.olean JLL/WindowDebt.lean
+lean -o JLL/Reverse.olean JLL/Reverse.lean
+lean -o JLL/WindowReduce.olean JLL/WindowReduce.lean
+lean -o JLL/BufferSpec.olean JLL/BufferSpec.lean
+lean -o JLL/Allowed.olean JLL/Allowed.lean
+lean -o JLL/PrepareEdge.olean JLL/PrepareEdge.lean
+lean -o JLL/WindowDrain.olean JLL/WindowDrain.lean
+lean -o JLL/Tail.olean JLL/Tail.lean
+lean -o JLL/BoundaryBase.olean JLL/BoundaryBase.lean
+lean -o JLL/Small.olean JLL/Small.lean
+lean -o JLL/Locality.olean JLL/Locality.lean
+lean -o JLL/WindowSim.olean JLL/WindowSim.lean
+lean -o JLL/Question4.olean JLL/Question4.lean
+lean -o JLL/Prepare.olean JLL/Prepare.lean
+lean -o JLL/Boundary.olean JLL/Boundary.lean
+lean -o JLL/Window.olean JLL/Window.lean
+lean -o JLL/Inside.olean JLL/Inside.lean
+lean -o JLL/Bridge.olean JLL/Bridge.lean
+lean -o JLL/Questions.olean JLL/Questions.lean
+lean -o JLL/Main.olean JLL/Main.lean
+lean -o JLL.olean JLL.lean
+def JLL.PosAssoc : {n : ℕ} → (JLL.P n → ℝ) → Prop :=
+fun {n} w =>
+  ∀ (A B : Set (JLL.P n)),
+    JLL.Closed A →
+      JLL.Closed B → (∑ σ, A.indicator w σ) * ∑ σ, B.indicator w σ ≤ (∑ σ, w σ) * ∑ σ, (A ∩ B).indicator w σ
+def JLL.Closed : {n : ℕ} → Set (JLL.P n) → Prop :=
+fun {n} A => ∀ (σ : JLL.P n) (i j : Fin n), i < j → σ j < σ i → σ ∈ A → σ * Equiv.swap i j ∈ A
+def JLL.displacement : {n : ℕ} → (ℕ → ℕ) → ℝ → JLL.P n → ℝ :=
+fun {n} V q σ => q ^ ∑ i, V (↑i - ↑(σ i) + (↑(σ i) - ↑i))
+def JLL.cost : ℕ → ℕ :=
+fun k => if 1 < k then 1 else 0
+JLL.Three.negative : ¬JLL.PosAssoc (JLL.displacement JLL.cost (1 / 4))
+JLL.counterexample : ∃ V q, Monotone V ∧ V 0 = 0 ∧ 0 < q ∧ q < 1 ∧ ¬JLL.PosAssoc (JLL.displacement V q)
+JLL.real_counterexample :
+  Monotone JLL.stepCost ∧
+    JLL.stepCost 0 = 0 ∧
+      (∀ (t : ℝ), 0 ≤ JLL.stepCost t) ∧ ¬JLL.PosAssoc fun σ => (1 / 4) ^ ∑ i, JLL.stepCost |↑↑i - ↑↑(σ i)|
+'JLL.real_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+JLL.question1 {n : ℕ} {q : ℝ} (hq : 0 < q) (hu : q ≤ 1) : JLL.PosAssoc fun π => q ^ ∑ i, (↑i).dist ↑(π i)
+JLL.question2 {n : ℕ} {q : ℝ} (hq : 0 < q) (hu : q ≤ 1) :
+  JLL.PosAssoc fun π => q ^ {i | ↑i < n / 2 ∧ n / 2 ≤ ↑(π i)}.card
+JLL.cut_assoc {n : ℕ} (S : Finset ℕ) {r : ℕ → ℝ} (hr : ∀ k ∈ S, 0 ≤ r k) (hu : ∀ k ∈ S, r k ≤ 1) :
+  JLL.PosAssoc fun π => ∏ k ∈ S, r k ^ {i | ↑i < k ∧ k ≤ ↑(π i)}.card
+'JLL.Three.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JLL.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JLL.question1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JLL.question2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JLL.cut_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+def JLL.Window.WindowClosed : {n : ℕ} → ℕ → Set (JLL.P n) → Prop :=
+fun {n} t A => ∀ (σ : JLL.P n) (i j : Fin n), i < j → ↑j ≤ ↑i + t → σ j < σ i → σ ∈ A → σ * Equiv.swap i j ∈ A
+def JLL.Window.PositiveWindow : Prop :=
+∀ (lam ε : ℝ),
+  0 < lam → 0 < ε → ∃ β, 0 < β ∧ ∀ (n t : ℕ), lam * ↑n ≤ ↑t → JLL.Window.IntersectBound (JLL.Window.WindowClosed t) ε β
+JLL.question4 (α : ℝ) (hα : 0 < α) :
+  ∃ β,
+    0 < β ∧
+      ∀ (n : ℕ) (A B : Set (JLL.P n)),
+        JLL.Window.WindowClosed ⌈α * ↑n⌉₊ A →
+          JLL.Window.WindowClosed ⌈α * ↑n⌉₊ B →
+            α * ↑n.factorial ≤ ↑A.toFinset.card →
+              α * ↑n.factorial ≤ ↑B.toFinset.card → β * ↑n.factorial ≤ ↑(A ∩ B).toFinset.card
+'JLL.question4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JLL.positive_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JLL.word_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Module: JLL.Basic
+Module: JLL.Counterexample
+Module: JLL.Shuffle
+Module: JLL.BlockBase
+Module: JLL.Kernel
+Module: JLL.Reverse
+Module: JLL.Block
+Module: JLL.Allowed
+Module: JLL.CountBase
+Module: JLL.CountConvex
+Module: JLL.Weight
+Module: JLL.Count
+Module: JLL.Mixture
+Module: JLL.Tail
+Module: JLL.Questions
+Module: JLL.WindowBase
+Module: JLL.WindowLegal
+Module: JLL.PrepareBase
+Module: JLL.PrepareEdge
+Module: JLL.WindowFiber
+Module: JLL.WindowReduce
+Module: JLL.BoundaryBase
+Module: JLL.Prepare
+Module: JLL.Small
+Module: JLL.Locality
+Module: JLL.Sorted
+Module: JLL.BufferSpec
+Module: JLL.Inside
+Module: JLL.Boundary
+Module: JLL.Bridge
+Module: JLL.WindowDebt
+Module: JLL.WindowDrain
+Module: JLL.WindowSim
+Module: JLL.Window
+Module: JLL.Question4
+Module: JLL.Main
+Module: JLL
+Excluded unsafe or partial runtime declarations: 242
+Axiom dependencies: #[Classical.choice, propext, Quot.sound]
+OK: kernel replay checked 609 constants (505 theorem declarations) across 37 modules.
