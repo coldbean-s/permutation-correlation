@@ -1,0 +1,249 @@
+\section{Correlation and uniform shuffles}\label{sec:shuffle}
+
+We use the convention $(xy)_i=x_{y_i}$, so that right multiplication
+permutes positions. For an interval $I\subseteq[n]$, let $G_I$ be the group
+of permutations fixing every position outside $I$. Write
+\[
+ H_I f(x)=\frac{1}{|G_I|}\sum_{s\in G_I}f(xs).
+\]
+Thus $H_I$ shuffles the entries of $x$ in $I$ uniformly. An empty or
+one-point interval gives the identity operator. Write $\EE_0$ for uniform
+expectation on $S_n$. Inversion preserves the uniform law on $G_I$, so
+changing variables from $(x,s)$ to $(xs,s^{-1})$ gives
+\[
+ \EE_0[h\,H_I f]=\EE_0[(H_I h)f].
+\]
+Also, $H_I f$ is constant on each orbit $xG_I$. In particular
+$H_JH_I=H_J$ whenever $I\subseteq J$, since multiplying a uniform element
+of $G_J$ by any fixed element of $G_I$ preserves its law.
+
+A function is \emph{decreasing on $I$} if sorting any inversion with both
+positions in $I$ can only increase its value. We first give a finite
+induction proof of the uniform association inequality of \cite{JLL},
+in a form that allows all entries outside $I$ to be fixed.
+
+\begin{lemma}\label{lem:interval-association}
+If $f,g$ are decreasing on $I$, then for every $x\in S_n$,
+\[
+ H_I f(x)\,H_I g(x)\le H_I(fg)(x).
+\]
+Moreover, for every interval $D\subseteq I$, the function $H_D f$ is
+decreasing on $I$.
+\end{lemma}
+
+\begin{proof}
+We prove the last assertion first. Suppose $i<j$ lie in $I$ and $x_i>x_j$.
+If both positions belong to $D$, then $x$ and $x(i\,j)$ are in the same
+$G_D$-orbit. Otherwise, for any $s\in G_D$,
+\[
+ s^{-1}(i)<s^{-1}(j),\qquad
+ x(i\,j)s=xs\bigl(s^{-1}(i)\,s^{-1}(j)\bigr).
+\]
+The first relation uses the fact that $D$ is an interval. The two positions
+on the right still lie in $I$ and contain $x_i,x_j$ in that order. Hence
+$f(xs)\le f(x(i\,j)s)$, and averaging proves the assertion.
+
+For the inequality, induct on $|I|$. The result is equality if $|I|\le1$.
+Otherwise write $I=[l,r]$ and let $X$ be uniform on $xG_I$. Conditional
+on its first entry $X_l=a$ in this interval, the remaining entries in
+$[l+1,r]$ are uniformly ordered. Induction therefore gives
+\[
+ \EE[f(X)g(X)\mid X_l=a]\ge F(a)G(a),
+ \quad
+ F(a)=\EE[f(X)\mid X_l=a],\,
+ G(a)=\EE[g(X)\mid X_l=a].
+\]
+Both conditional means are nonincreasing in $a$. Indeed, on the fibre
+$X_l=a$, the function $H_{[l+1,r]}f$ has the constant value $F(a)$.
+For any smaller available entry $a'$, sorting the inversion between $a$
+and $a'$ takes a word in this fibre to the fibre with first entry $a'$.
+By the first part of the proof, $F(a)\le F(a')$. The same holds for $G$.
+If $U,V$ are independent copies of $X_l$, then
+\[
+ 2\cov(F(U),G(U))
+ =\EE[(F(U)-F(V))(G(U)-G(V))]\ge0.
+\]
+Averaging the conditional inequality proves the result.
+\end{proof}
+
+Taking $I=[n]$ in the monotonicity assertion shows that every interval
+shuffle preserves decreasing functions. Consequently, starting from a
+fixed permutation, any finite sequence of independent interval shuffles
+has an associated output law. Indeed, if $K$ denotes the operator for
+all shuffles after the first one, induction gives
+\[
+ (H_I Kf)(H_I Kg)
+ \le H_I\bigl((Kf)(Kg)\bigr)
+ \le H_I K(fg)
+\]
+for decreasing $f,g$. The first inequality uses
+Lemma~\ref{lem:interval-association} for $Kf,Kg$.
+
+\begin{lemma}\label{lem:interval-enlargement}
+Start at the identity and perform a fixed sequence of independent uniform
+interval shuffles. Replacing one interval by a larger interval containing
+it can only decrease the expectation of a decreasing function.
+\end{lemma}
+
+\begin{proof}
+Let $I\subseteq J$ be the two possible intervals. Let $h$ be the density
+relative to uniform just before this step, and let $f$ be the final test
+function averaged over the subsequent shuffles. Both functions are
+decreasing. For $h$ this follows from self-adjointness, since each step
+acts on densities by the same averaging operator and the initial density
+$n!\one_{\{\mathrm{id}\}}$ is decreasing.
+
+Apply Lemma~\ref{lem:interval-association} on $J$ to $H_Ih,H_If$.
+Since $H_JH_I=H_J$, taking uniform expectations gives
+\[
+ \EE_0[(H_Jh)(H_Jf)]
+ \le \EE_0\!\left[H_J\bigl((H_Ih)(H_If)\bigr)\right]
+ = \EE_0[(H_Ih)(H_If)].
+\]
+For either interval $D$, self-adjointness and $H_D^2=H_D$ identify
+$\EE_0[(H_Dh)(H_Df)]$ with $\EE_0[h\,H_Df]$, the desired expectation.
+\end{proof}
+
+\section{A two-pass representation}\label{sec:deadline}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+Suppose first that $0<r_k\le1$ for every cut. Set
+\[
+ a_i=\prod_{k<i}r_k\quad(1\le i\le n),\qquad
+ a_{n+1}=0,\qquad w_j=a_j-a_{j+1}\quad(1\le j\le n).
+\]
+Then $w_j\ge0$. For the pair $(i,\pi_i)$, the ratio
+$a_{\max(i,\pi_i)}/a_i$ is the product of the $r_k$ for which
+$i\le k<\pi_i$. Thus the unnormalised weights
+\begin{equation}\label{eq:deadline-expansion}
+ W(\pi)=\prod_{i=1}^n\ \sum_{j\ge\max(i,\pi_i)}w_j
+       =\prod_{i=1}^n a_{\max(i,\pi_i)}
+       =\left(\prod_{i=1}^n a_i\right)
+         \prod_{k=1}^{n-1}r_k^{m_k(\pi)}
+\end{equation}
+give the law in the theorem. The constant factor is positive.
+
+\paragraph{Sorting the deadlines.}
+Expanding the first product in \eqref{eq:deadline-expansion} assigns
+each pair $(i,\pi_i)$ a deadline $j$ at least as large as both endpoints.
+Sort these deadlines into a list $d_1\le\cdots\le d_n$. In slot $i$ of
+the sorted list write $\sigma_i,\tau_i$ for the two endpoints of its
+pair. Each column of endpoints is a permutation, both belong to
+\[
+ \mathcal A_d=\{\sigma\in S_n:\sigma_i\le d_i\text{ for all }i\},
+ \qquad \text{and}\qquad \pi=\tau\sigma^{-1}.
+\]
+Conversely, such a pair of permutations specifies the original matching
+and the deadline of each matched pair. For each $j$ write
+$c_j(d)=\#\{i:d_i=j\}$ and put $M(d)=\prod_j c_j(d)!$.
+The $c_j(d)$ pairs with deadline $j$ may be placed in their slots in
+any order. Thus each term of the expansion has exactly $M(d)$ descriptions
+by ordered slots. In particular, for any test function $f$,
+\begin{equation}\label{eq:two-pass-sum}
+ \sum_{\pi\in S_n} W(\pi)f(\pi)
+ =\sum_{d_1\le\cdots\le d_n}
+   \frac{\prod_i w_{d_i}}{M(d)}
+   \sum_{\sigma,\tau\in\mathcal A_d} f(\tau\sigma^{-1}).
+\end{equation}
+
+A sorted list with $d_i<i$ for some $i$ has $\mathcal A_d=\varnothing$,
+since the first $i$ slots require $i$ distinct labels at most $d_i$.
+For the remaining lists, called admissible, there are exactly $d_i-i+1$
+choices at step $i$ when filling the slots from left to right. All $i-1$
+previously chosen labels are at most $d_i$. It follows that
+$|\mathcal A_d|=\prod_i(d_i-i+1)$ and that choosing uniformly at each
+step gives the uniform law on $\mathcal A_d$.
+
+\paragraph{Realising both endpoint columns by shuffles.}
+Starting at the identity, shuffle $[i,d_i]$ for $i=1,\ldots,n$ in that
+order. Before step $i$, positions beyond $d_i$ still carry their original
+labels, since no previous interval reached them. The first $i-1$ positions
+are already fixed for the rest of the pass. The interval $[i,d_i]$
+therefore contains exactly the unused labels at most $d_i$, and the shuffle
+selects one uniformly for position $i$. The output $\tau$ is uniform on
+$\mathcal A_d$. Now repeat the intervals in reverse order with fresh
+independent shuffles. The product of these new shuffles has the law of
+$\sigma^{-1}$ for an independent uniform $\sigma\in\mathcal A_d$, because
+inverting a product reverses its order and each individual shuffle has the
+same law as its inverse. The two passes together give $\tau\sigma^{-1}$.
+
+For every list $d\in[n]^n$, let $K_d f$ be the expected value after these
+two passes from the identity, interpreting $[i,d_i]$ as empty if $d_i<i$.
+This definition makes sense even for lists that are not admissible.
+Section~\ref{sec:shuffle} gives, for decreasing $f,g$,
+\begin{equation}\label{eq:deadline-comparison}
+ (K_d f)(K_d g)\le K_d(fg),\qquad
+ K_e f\le K_d f\quad\text{if }d\le e
+\end{equation}
+in the coordinatewise order. For the comparison, enlarge each affected
+interval once in each pass, one step at a time.
+
+Define a weight on $[n]^n$ by
+\begin{equation}\label{eq:list}
+ \nu(d)=
+ \begin{cases}
+ \displaystyle\frac{\prod_{i=1}^n w_{d_i}(d_i-i+1)^2}{M(d)}
+   &\text{if $d$ is admissible},\\[6pt]
+ 0 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+Equation~\eqref{eq:two-pass-sum} now reads
+$\sum_\pi W(\pi)f(\pi)=\sum_d\nu(d)K_df$. With $f=1$, this also
+identifies the two normalising constants.
+
+\paragraph{The lattice inequality.}
+Let $u=d\wedge e$ and $v=d\vee e$ be the coordinatewise minimum and
+maximum. We claim that
+\[
+ \nu(d)\nu(e)\le\nu(u)\nu(v).
+\]
+It suffices to consider admissible $d,e$, in which case $u,v$ are also
+admissible. The product of the two numerators in \eqref{eq:list} is
+unchanged, since at each position the two entries only change order.
+This holds even when some $w_j$ vanish.
+
+Fix a value $j$ and write $a=c_j(d)$, $b=c_j(e)$, $x=c_j(u)$ and
+$y=c_j(v)$. We have $x+y=a+b$ by counting position by position. Also,
+$x,y\le\max(a,b)$. To see the bound for $x$, the set of positions
+where $u_i=j$ must lie entirely in $\{i:d_i=j\}$ or entirely in
+$\{i:e_i=j\}$. Otherwise there are positions $i,l$ with
+$d_i>j=e_i$ and $e_l>j=d_l$. Monotonicity of $d$ forces $i>l$,
+while monotonicity of $e$ forces $l>i$. For the maximum $v$ the same
+argument applies with the strict inequalities reversed.
+
+Assume $a\ge b$ by interchanging the two lists if necessary. Then
+$x,y\in[b,a]$, so $x=b+t$ and $y=a-t$ for some $t\ge0$. Since $y\ge b$,
+\[
+ \frac{x!}{b!}=\prod_{h=1}^{t}(b+h)
+ \le\prod_{h=1}^{t}(y+h)=\frac{a!}{y!}.
+\]
+Multiplying $x!y!\le a!b!$ over $j$ gives $M(u)M(v)\le M(d)M(e)$,
+as required.
+
+\paragraph{Mixing the conditional laws.}
+The product of chains $[n]^n$ is a finite distributive lattice, so the
+FKG inequality \cite{FKG} applies to the log-supermodular weight $\nu$.
+Write $Z=\sum_d\nu(d)>0$. By \eqref{eq:deadline-comparison}, both
+$d\mapsto K_d f$ and $d\mapsto K_d g$ are decreasing. Hence
+\[
+ \left(\sum_d\nu(d)K_d f\right)\left(\sum_d\nu(d)K_d g\right)
+ \le Z\sum_d\nu(d)(K_d f)(K_d g)
+ \le Z\sum_d\nu(d)K_d(fg).
+\]
+Equivalently, for nonnegative decreasing $f,g$, the four functions theorem
+gives the combined inequality directly. Its pointwise hypothesis at $d,e$
+is
+\[
+ \bigl(\nu(d)K_d f\bigr)\bigl(\nu(e)K_e g\bigr)
+ \le \bigl(\nu(d\wedge e)K_{d\wedge e}(fg)\bigr)\nu(d\vee e),
+\]
+which follows by comparing both conditional means at the meet and then
+using conditional association. Substitution from \eqref{eq:two-pass-sum}
+proves association for $W$.
+
+Finally, for arbitrary $r_k\in[0,1]$, replace each $r_k$ by
+$\max(r_k,t)$ with $0<t\le1$ and let $t$ decrease to zero.
+All four sums in the unnormalised association inequality are continuous
+in $t$, including terms with exponent zero. The identity permutation
+always has cut weight one, so the limiting normalising constant is positive.
+\end{proof}

@@ -1,0 +1,317 @@
+\section{Simulating unrestricted improvements}\label{sec:words}
+
+A legal exchange sorts an inverted pair whose colors differ by one. We call
+the sorting of any inverted pair an \emph{unrestricted improvement}. In a
+uniform word of prescribed multiplicities, families closed under unrestricted
+improvements are positively correlated. To see this, give each color a
+consecutive block of distinct labels, with the labels of color $k$ smaller
+than all those of color $k+1$. Forgetting the distinctions within each color
+takes a uniform permutation of the labels to a uniform word. The inverse
+image of each family is sorted-closed, so uniform association from
+Section~\ref{sec:shuffle} applies.
+
+We will use this observation in the middle of a word. A fixed number of
+sites at either end will allow us to simulate a whole sequence of
+unrestricted improvements in the middle by legal exchanges. The simulation
+changes the end sites in a prescribed way. In particular, two paths to the
+same middle word will give the same final word.
+
+\subsection{Ordering the exchanges}
+
+Write $(i,j)$ for exchanging the letters at sites $i<j$. The right endpoint
+of this exchange is $j$.
+
+\begin{lemma}\label{lem:right-order}
+If unrestricted improvements within a set of sites $M$ take $u$ to $x$,
+there is such a sequence with nondecreasing right endpoints.
+\end{lemma}
+
+\begin{proof}
+We show how to insert one more improvement $(p,k)$ at the end of an
+already ordered sequence and restore the ordering. In doing so the largest
+right endpoint will be at most the maximum of $k$ and the old right
+endpoints. This suffices by induction on the original sequence.
+
+Induct on the length of the ordered sequence. If it is empty or its last
+exchange $(i,j)$ has $j\le k$, simply append $(p,k)$. Otherwise $p<k<j$.
+Let $v$ be the word just before $(i,j)$, so $v_i>v_j$.
+
+If $v_p>v_k$, insert $(p,k)$ recursively in the sequence ending at $v$.
+Let $\tau$ be the transposition of $p$ and $k$. Finish with $(\tau(i),j)$,
+which exchanges the same two letters as the old last exchange and hence
+sorts an inversion. The two orders of operations have the same effect,
+since $\tau$ fixes $j$. The induction bound ensures that this last exchange
+keeps the sequence ordered.
+
+Suppose now that $v_p\le v_k$. The exchange $(i,j)$ has created an inversion
+at $(p,k)$. It decreases the letter at $i$ and leaves every other site
+below $j$ unchanged, so $i=k$. We have
+\[
+ v_j<v_p\le v_k.
+\]
+Replace the two final exchanges $(k,j),(p,k)$ by $(p,j),(k,j)$, omitting
+the latter when $v_p=v_k$. On the three sites $p,k,j$ both procedures end
+with the letters $v_j,v_p,v_k$, in that order. Every exchange used is an
+improvement within $M$, and both new right endpoints are $j$.
+\end{proof}
+
+\subsection{A fixed supply of end sites}
+
+For sets of sites $U,V$ write $U<V$ when every site of $U$ precedes every
+site of $V$. For $1\le k\le b$ put
+\[
+ C_k=b-k.
+\]
+The strict decrease of these numbers will guarantee the availability of
+each intermediate color.
+
+\begin{lemma}\label{lem:simulate}
+Let $L_0<M<R_0$ be three sets of sites of a word $u$ on $[b]$.
+For each $1\le k<b$, designate $C_k$ sites of color $k+1$ in $L_0$
+and $C_k$ sites of color $k$ in $R_0$. Suppose that $x$ is obtained from
+$u$ by unrestricted improvements within $M$. Let $T(x)$ be obtained
+from $x$ by lowering each designated left color by one and raising each
+designated right color by one. Then legal exchanges take $u$ to $T(x)$.
+\end{lemma}
+
+\begin{proof}
+Choose a path as in Lemma~\ref{lem:right-order}. We follow its successive
+words with two arrays. The \emph{target} $v$ is the current word of the
+path with the designated left colors lowered by one. The \emph{actual}
+word $h$ starts at $u$ and changes only by legal exchanges. For each level
+$k$ let
+\[
+ D_k(v,h)=\{s:v_s\le k<h_s\}.
+\]
+A site in this set still needs to cross level $k$ downwards to reach its
+target. If $|D_k|>|D_{k+1}|$, some site $s$ in $D_k$ has $h_s=k+1$.
+Indeed every site of $D_k$ with a larger actual color belongs to $D_{k+1}$.
+
+After each step of the path we maintain
+\[
+ h_s\ge v_s\quad\text{for every }s,\qquad
+ |D_k(v,h)|=C_k\quad(1\le k\le b).
+\]
+Moreover, all strict inequalities $h_s>v_s$ occur at designated left
+sites or at sites of $M$ strictly before the most recent right endpoint.
+Initially only designated left sites have strict inequalities, giving
+exactly the required counts.
+
+Consider the next improvement $(i,j)$ of the path. Before it, write
+$v_i=d$ and $v_j=a$, where $a<d$. The right endpoints are nondecreasing,
+so $h_j=a$, even if the preceding step also ended at $j$. Exchange $d$
+and $a$ in the target. This adds $i$ to $D_k$ for $a\le k<d$ and changes
+no other memberships. The target at $j$ is now $d$ and $h_j=a$.
+
+We raise $h_j$ from $a$ to $d$ one unit at a time. When its current
+value is $q<d$, the counts are
+\[
+ |D_k|=C_k+\one\{q\le k<d\}.
+\]
+In particular $|D_q|>|D_{q+1}|$. Choose $s\in D_q$ with $h_s=q+1$ as
+above. Every outstanding site is to the left of $j$, including the new
+site $i$. The exchange $(s,j)$ is therefore legal. It puts $q$ at $s$,
+which is still at least $v_s$, and puts $q+1$ at $j$. This removes $s$
+from $D_q$ and changes no other memberships. The displayed formula thus
+holds at the next value of $q$. At $q=d$ the two arrays agree at $j$,
+and all invariants have been restored.
+
+At the end of the path the designated right sites are still untouched.
+While any remain, select one of largest remaining color $k$. At this stage
+$|D_\ell|$ equals the number of remaining right sites of color $\ell$ for
+every $\ell$. Thus $|D_k|>0=|D_{k+1}|$. Exchange a site of $D_k$ carrying
+$k+1$ with the selected right site, raise the target at that right site by
+one, and remove it from consideration. The exchange is legal since all
+outstanding sites are in $L_0\cup M$. It clears exactly one obligation
+at level $k$ while maintaining $h\ge v$. When no right sites remain,
+all $D_k$ are empty, so $h=v=T(x)$.
+\end{proof}
+
+The two designated sets each have $\binom b2$ sites. For convenience we
+use a band of length $m=b^2$ at each end of $M$. In the left band, list
+the sites from left to right in $b$ rows of length $b$. In row $k<b$
+designate the first $C_k$ sites and prescribe color $k+1$ there. Prescribe
+color $k$ at their reflected sites in the right band. Fill all undesignated
+sites of the two bands with color $1$. This fixes both the input pattern
+and the transformation $T$ independently of the word in $M$.
+
+\section{A uniform intersection bound for words}\label{sec:word-bound}
+
+We next show that each dense family closed under legal exchanges contains
+many words with the same prescribed exterior. We can then apply uniform
+association inside that exterior.
+
+\subsection{Preparing the ends}
+
+Fix $b\ge2$ and $0<\delta\le1$. Choose positive integers $L,S$ below,
+depending only on $b,\delta$, and put
+\[
+ m=b^2,\qquad H=L+m,\qquad K=H+S,\qquad N=2K.
+\]
+For $n>N$, divide the first $K$ sites from left to right into intervals
+$F,P,E$ of lengths $L,m,S$, respectively. Use the reflected intervals
+at the other end. The two intervals of length $m$ will be the prescribed
+bands. The middle $M$ consists of the sites $H+1,\ldots,n-H$, so it
+includes both intervals of length $S$.
+
+Call a word \emph{good} if each outer interval of length $L$ contains at
+least $m$ copies of every color and each interval of length $S$ contains
+at least $H$ copies of every color.
+
+\begin{lemma}\label{lem:good-ends}
+One can choose $L,S$ so that a uniform word with multiplicities
+$n_k\ge n/(2b)$ fails to be good with probability at most $\delta/2$,
+uniformly in $n>N$.
+\end{lemma}
+
+\begin{proof}
+In any fixed interval of length $s$, the count $X$ of color $k$ has mean
+$sn_k/n\ge s/(2b)$ and variance at most $s$. Indeed the indicator variables
+at distinct sites have nonpositive covariance, since the conditional
+probability of seeing color $k$ after observing it at another site is
+$(n_k-1)/(n-1)\le n_k/n$. For any target count $a$ with $s\ge4ba$,
+Chebyshev's inequality gives
+\[
+ \PP(X<a)\le \frac{(4b)^2}{s}.
+\]
+Choose $L\ge4bm$ and then $S\ge4b(L+m)$, making both lengths large
+enough that the last bound is at most $\delta/(8b)$ for each.
+There are $4b$ counts to check, so the union bound proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:prepare-ends}
+From any good word, legal exchanges confined to the first and last $K$
+sites can give the two bands any prescribed colors, with the first $L$
+sites all of color $1$ and the last $L$ all of color $b$.
+\end{lemma}
+
+\begin{proof}
+Work first at the left end. At each site of $P$ whose color must increase,
+raise the color one unit at a time. To raise $k$ to $k+1$, take a $k+1$
+from $F$ and exchange it with the $k$ in $P$. Each site of $P$ requires
+at most one copy of each color during this operation. Hence $m$ copies
+of each color in $F$ suffice.
+
+Next lower each site of $P$ that exceeds its prescribed color. To lower
+$k+1$ to $k$, exchange that letter with a $k$ from $E$. Finally lower
+every site of $F$ to color $1$ using the same rule and the same interval
+$E$. Each of the $m+L$ sites processed in these two operations requires
+at most one copy of each color from $E$. All exchanges are legal by the
+ordering $F<P<E$. Reversing both the site order and the color order
+preserves legality and gives the construction at the right end. The two
+constructions use disjoint intervals.
+\end{proof}
+
+\subsection{Association in the middle}
+
+\begin{proof}[Proof of Theorem~\ref{thm:color}]
+Write $\PP$ for uniform probability on the words of the specified
+multiplicities. We may assume $0<\delta\le1$. Choose the lengths as in
+Lemma~\ref{lem:good-ends} and for now take $n>N$.
+A useful counting bound is the following. Suppose that for every
+$x\in U$ there exists a word in $V$ agreeing with $x$ except possibly
+in the first and last $h$ sites. Then
+\begin{equation}\label{eq:end-cost}
+ \PP(U)\le D(h)\PP(V),\qquad D(h)=(2h+1)^{2h}.
+\end{equation}
+In fact, once the middle is fixed, the letters remaining at the ends
+form a fixed multiset. There are at most $(2h)!$ ways to arrange them,
+which is at most $D(h)$.
+
+Let $\mathcal F$ be the event that the first $L$ sites are all $1$,
+the last $L$ sites are all $b$, and the two bands have the fixed pattern
+from Section~\ref{sec:words}. For a family $A$ closed under legal
+exchanges, let $A^*$ consist of all words obtainable from $A\cap\mathcal F$
+by unrestricted improvements inside $M$, allowing the empty sequence.
+If $\PP(A)\ge\delta$, its good part has measure at least $\delta/2$.
+By Lemma~\ref{lem:prepare-ends} each word in this part can reach a word
+in $A\cap\mathcal F$ by changing only the first and last $K$ sites.
+Thus \eqref{eq:end-cost} gives
+\[
+ \PP(A^*)\ge \PP(A\cap\mathcal F)\ge
+ \frac{\delta}{2D(K)}=:q.
+\]
+The same holds for the other family $B$.
+
+In particular $\PP(\mathcal F)>0$. Given $\mathcal F$, the middle is
+uniform with fixed remaining multiplicities. Both $A^*$ and $B^*$ are
+closed under unrestricted improvements there. The labeling argument
+at the start of Section~\ref{sec:words} yields
+\[
+ \PP(A^*\cap B^*)\ge
+ \frac{\PP(A^*)\PP(B^*)}{\PP(\mathcal F)}
+ \ge q^2.
+\]
+For $x\in A^*\cap B^*$ choose a witness $u\in A\cap\mathcal F$ from
+which unrestricted improvements within $M$ give $x$.
+Lemma~\ref{lem:simulate} gives $T(x)\in A$. Starting from a witness
+in $B\cap\mathcal F$ gives exactly the same $T(x)$, so $T(x)\in A\cap B$.
+The transformation leaves $M$ unchanged. Applying \eqref{eq:end-cost}
+with $h=H$ proves
+\[
+ \PP(A\cap B)\ge q^2/D(H).
+\]
+In fact $T$ is injective on $\mathcal F$, since all words there have
+the same exterior, so the factor $D(H)$ can be omitted.
+
+For $1\le n\le N$ every color occurs. Legal exchanges terminate since
+each decreases the inversion number. In a terminal word every copy of
+$k$ precedes every copy of $k+1$ for each $k<b$. The presence of all
+colors forces this word to be completely sorted. Hence both nonempty
+families contain the sorted word, of probability at least $1/N!$.
+The empty word gives the same conclusion for $n=0$. Taking the minimum
+of $1/N!$ and $q^2/D(H)$ proves the theorem.
+\end{proof}
+
+\section{From words to permutations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+We may suppose $0<\epsilon\le1$. Choose an integer $b\ge2$ with
+$b\lambda\ge3$. For $n\ge b^2$ set $s=\lfloor n/b\rfloor$ and partition
+the positions into $b$ successive blocks. Give each of the first $b-1$
+blocks size $s$ and the last block size $s+(n-bs)$. Since $s\ge b$,
+each block has size between $s\ge n/(2b)$ and $2s$. Any two positions
+in the same or neighboring blocks are at distance at most
+$3s\le\lambda n\le t$.
+
+Record a word $W$ indexed by the \emph{values} of the permutation.
+The letter $W_i$ is the block containing value $i$. For a uniform
+permutation this word is uniform with the block sizes as multiplicities.
+Given $W$, the values in the blocks are independently and uniformly
+ordered. For the two $t$-closed families $A,B$ put
+\[
+ f(w)=\PP(A\mid W=w),\qquad g(w)=\PP(B\mid W=w).
+\]
+Within each block every inversion can be sorted while preserving
+membership. Thus in the conditional space the two events are decreasing
+for the product of the strong Bruhat orders of the blocks. Uniform
+association in each block gives
+\[
+ \PP(A\cap B\mid W=w)\ge f(w)g(w).
+\]
+Here the product property follows by conditioning on one block at a
+time. Conditional covariance is nonnegative by association in that
+block, and averaging over it preserves monotonicity in all other blocks.
+
+Both $f$ and $g$ are nondecreasing along legal exchanges of $W$.
+Indeed, if $i<j$ and $W_i=k+1$, $W_j=k$, the larger value $j$ occurs
+in the earlier block. Swapping the two values sorts an inversion at
+distance at most $t$. The swap is a bijection between the two spaces
+of permutations with the specified words and carries members of each
+family to members of that family.
+
+Since $0\le f\le1$ and $\EE f(W)\ge\epsilon$, the inequality
+$f\le\epsilon/2+\one\{f\ge\epsilon/2\}$ shows that
+$\{f\ge\epsilon/2\}$ has measure at least $\epsilon/2$. The analogous
+statement holds for $g$. These two word families are closed under legal
+exchanges. By Theorem~\ref{thm:color} they intersect in measure at least
+$\eta>0$ depending only on $b,\epsilon$. Averaging the conditional
+inequality gives
+\[
+ \PP(A\cap B)\ge\EE[f(W)g(W)]\ge\eta\epsilon^2/4.
+\]
+For $1\le n<b^2$ we have $t\ge1$. Both families contain the identity by
+sorting adjacent inversions, giving intersection probability at least
+$1/(b^2)!$. The case $n=0$ is immediate. The smaller of these two lower
+bounds is a valid $\beta$.
+\end{proof}

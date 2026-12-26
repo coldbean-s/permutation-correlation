@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,graphicx,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor}
+\definecolor{deep}{HTML}{123C53}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{deep}{Positive correlation for permutations}}\fancyhead[R]{\small Ziyun Jing}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\bw}{bw}
+\DeclareMathOperator{\pw}{pw}
+
+\newcommand{\cov}{\operatorname{Cov}}
+\hypersetup{pdfauthor={Ziyun Jing},pdftitle={Correlation under displacement weights and local inversion constraints}}
+\begin{document}
+\begin{center}
+{\small\color{deep}PREPRINT V1.0.0 \quad / \quad 26 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries Correlation under displacement weights\\[3pt]and local inversion constraints\par}
+\vspace{9pt}
+{\large Ziyun Jing}\\[2pt]
+{\small Independent Researcher}
+\end{center}
+\begin{abstract}
+We study three questions of Johnson, Leader and Long. For the strong Bruhat order, we prove positive association under products of cut penalties, including the footrule and middle-gap weights for $0<q\le1$. The proof represents the random permutation by two passes of interval shuffles. A three-point example shows that a general nondecreasing cost of distance can break association. Under the uniform law we prove a dimension-free intersection bound for dense families closed under sorting inversions over a fixed positive fraction of the positions. The key step simulates a sequence of arbitrary improvements of a word by exchanges of consecutive colors using a bounded number of sites at its ends. Lean~4 proofs accompany the main results.
+\end{abstract}
+
+\section{Questions and results}
+
+Johnson, Leader and Long \cite[Section~5]{JLL} ask about two ways of varying their correlation theorem for uniform permutations. One changes the probability measure. The other restricts which inversions must be sortable. We use the range $0<q\le1$ used for Mallows measures earlier in their paper and interpret a cost of displacement as a function of absolute distance.
+
+Write a permutation as a word $\pi_1\ldots\pi_n$. We call a family \emph{sorted-closed} if it is closed under swapping any inverted pair, and $t$-closed if the condition is required only at distances at most $t$. These are the strong up-sets and $t$-up-sets of \cite{JLL}. In the conventional Bruhat order we write $u\le v$ if $u$ can be reached by sorting inversions of $v$. Thus our sorted-closed families are decreasing. A probability law is associated for this order if $\EE fg\ge\EE f\,\EE g$ for increasing functions $f,g$. Equivalently, this holds for decreasing functions. All spaces below are finite.
+
+\begin{theorem}\label{thm:line}
+For arbitrary $r_1,\ldots,r_{n-1}\in[0,1]$, let
+\[
+ m_k(\pi)=\#\{i\le k:\pi_i> k\},\qquad
+ \mu(\pi)\ \propto\ \prod_{k=1}^{n-1} r_k^{m_k(\pi)}
+\]
+with $0^0=1$. This measure is associated.
+\end{theorem}
+
+In particular, for $x_1\le\ldots\le x_n$ and $0<q\le1$, taking $r_k=q^{2(x_{k+1}-x_k)}$ gives weights $q^{\sum_i |x_i-x_{\pi_i}|}$, since the cut $k$ is crossed in each direction $m_k$ times. This includes Question 1 of \cite[Section~5]{JLL} when $x_i=i$. Taking $r_{\lfloor n/2\rfloor}=q$ and other $r_k=1$ gives Question 2 for $n\ge2$. For $n=1$ the middle-gap count is zero. The statements are unchanged if distance is written using the positions of the values, by reindexing the sum.
+
+\begin{theorem}\label{thm:window}
+Given $\epsilon,\lambda>0$, there exists $\beta>0$ such that for every $n$ and $t\ge\lceil\lambda n\rceil$, any two $t$-closed families in $S_n$ each of uniform measure at least $\epsilon$ intersect in uniform measure at least $\beta$.
+\end{theorem}
+
+This gives the asserted existence in Question 4 of \cite{JLL} with $\epsilon=\lambda$. The bound obtained here can be very small. We use the following result about words whose letters are drawn from a fixed ordered alphabet $[b]$. A \emph{legal exchange} replaces a pair of letters $k+1,k$ in that order by $k,k+1$ at the same two positions. The positions can be anywhere in the word.
+\begin{theorem}\label{thm:color}
+Fix an integer $b\ge2$ and $\delta>0$. Put the uniform law on words of length $n$ with prescribed multiplicities $n_1,\ldots,n_b$, all at least $n/(2b)$. Two sets each of measure at least $\delta$, closed under legal exchanges, have intersection of measure at least a positive constant depending only on $b,\delta$.
+\end{theorem}
+
+
+\subsection*{A counterexample for general costs}
+The broader suggestion preceding Question~1 in \cite{JLL} fails even with three equally spaced points. Let $V(t)=\one\{t>1\}$ for $t\ge0$. For the weight
+$q^{\sum_i V(|i-\pi_i|)}$, the permutations
+$123,132,213,231,312,321$ have weights $1,1,1,q,q,q^2$.
+Both $A=\{\pi_1=1\}$ and $B=\{\pi_3=3\}$ are sorted-closed. At $q=1/4$ each has mass $2$, their intersection has mass $1$, and the total mass is $57/16$. Positive association would require $4\le57/16$. This step in cost occurs between distances one and two. Question~3, concerning fixed points, remains outside the scope of this paper.
+
+\input{Line}
+\input{Window}
+
+\section{Related work and verification}
+Johnson, Leader and Long \cite{JLL} prove uniform association and extend it to independently generated measures. They also demonstrate how small the intersection can be for closure under adjacent sorting alone. Zhong \cite[Sections~2.2 and 3.3]{Zhong} uses one-sided position restrictions in sampling the $L^1$ Mallows model. Here sorting the deadlines permits a comparison of two-pass shuffles on a distributive lattice.
+
+The accompanying \href{https://github.com/coldbean-s/permutation-correlation}{Lean project} uses Lean 4.19.0 and mathlib. Its indices and colors start at zero. The statements \texttt{JLL.question1}, \texttt{JLL.question2} and \texttt{JLL.question4} express the three answers. The last uses the cardinality formulation with $t=\lceil\alpha n\rceil$. The stronger forms are \texttt{JLL.cut\_assoc} and \texttt{JLL.positive\_window}. The real-valued cost counterexample is \texttt{JLL.real\_counterexample}. The formal proofs use cross-multiplied sums, the four functions theorem for the mixture, and a block average for the conditional law in the last section. The geometric interpretation of cuts as distances on a line is given in the text.
+
+\paragraph{Authorship and disclosure.}
+Ziyun Jing posed the motivating counting problem, directed the investigation and requested formal verification of these results. OpenAI ChatGPT and Codex contributed extensively to proof discovery, formalization, testing and writing. This preprint has not been peer reviewed. Independent human review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre, Correlation inequalities on some partially ordered sets, \emph{Comm. Math. Phys.} 22 (1971), 89--103.
+\bibitem{JLL} J. R. Johnson, I. Leader and E. Long, Correlation for permutations, \emph{J. Combin. Theory Ser. A} 175 (2020), 105260. \href{https://arxiv.org/abs/1909.03770}{arXiv:1909.03770v2}.
+\bibitem{Zhong} C. Zhong, Mallows permutation models with $L^1$ and $L^2$ distances I. Hit and run algorithms and mixing times, \href{https://arxiv.org/abs/2112.13456}{arXiv:2112.13456}.
+\end{thebibliography}
+
+\noindent{\small \copyright\ 2026 Ziyun Jing. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}
